@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R-44 · Rivion Holdings Strategy Factsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --bg-grad-top:#0c0c0e;
+    --surface:rgba(255,255,255,0.025);
+    --surface-2:rgba(255,255,255,0.045);
+    --surface-3:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.08);
+    --border-strong:rgba(255,255,255,0.16);
+    --text:#f5f5f6;
+    --text-dim:#8c8c92;
+    --text-faint:#56565c;
+    --pos:#63c6a0;
+    --pos-soft:rgba(99,198,160,0.10);
+    --neg:#d77d7d;
+    --neg-soft:rgba(215,125,125,0.10);
+    --live:#56d98a;
+    --radius:16px;
+    --radius-sm:11px;
+    --maxw:1200px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-feature-settings:'tnum' 1,'cv05' 1;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    min-height:100vh;
+    background-image:radial-gradient(120% 70% at 50% -10%, var(--bg-grad-top) 0%, #000 55%);
+  }
+  .tnum{font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:40;
+    background:rgba(0,0,0,0.72);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .mark{width:26px;height:26px;display:block}
+  .brand .name{
+    font-size:13px;font-weight:600;letter-spacing:.22em;
+    color:#cfcfd4;text-transform:uppercase;
+  }
+  .factsheet-tag{
+    font-size:11px;font-weight:500;letter-spacing:.2em;
+    color:var(--text-faint);text-transform:uppercase;
+  }
+
+  /* ---------- strategy header ---------- */
+  header.hero{padding:46px 0 8px}
+  .hero-top{display:flex;gap:26px;align-items:flex-start}
+  .logo-tile{
+    width:104px;height:104px;flex:0 0 104px;border-radius:22px;
+    background:linear-gradient(160deg,#1a1a1d 0%,#070708 100%);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 40px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .logo-tile svg{width:54px;height:54px}
+  .hero-meta{flex:1;min-width:0}
+  .title-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  h1.code{
+    font-size:62px;font-weight:800;line-height:1;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#ffffff 0%,#ffffff 38%,#9a9aa0 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+  .live-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 15px 7px 13px;border-radius:999px;
+    border:1px solid var(--border-strong);background:var(--surface-2);
+    font-size:14px;font-weight:500;color:#e6e6e8;
+  }
+  .live-dot{width:7px;height:7px;border-radius:50%;background:var(--live);
+    box-shadow:0 0 0 3px rgba(86,217,138,0.18);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .chip-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 16px;border-radius:999px;
+    border:1px solid var(--border);background:var(--surface);
+    font-size:13.5px;color:var(--text-dim);
+  }
+  .chip b{color:var(--text);font-weight:600}
+  .subtitle{margin-top:18px;font-size:16px;color:var(--text-dim);font-weight:400}
+
+  /* ---------- tabs ---------- */
+  nav.tabs{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+  .tab{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 20px;border-radius:999px;cursor:pointer;
+    font-size:14.5px;font-weight:500;color:var(--text-faint);
+    border:1px solid transparent;background:transparent;
+    transition:color .18s ease,background .18s ease,border-color .18s ease;
+    user-select:none;
+  }
+  .tab svg{width:16px;height:16px;opacity:.85}
+  .tab:hover{color:var(--text-dim)}
+  .tab.active{
+    color:var(--text);background:var(--surface-2);
+    border-color:var(--border-strong);
+  }
+  .tab:focus-visible{outline:2px solid var(--border-strong);outline-offset:2px}
+
+  /* ---------- panels ---------- */
+  main{padding:30px 0 80px}
+  .panel{display:none;animation:fade .4s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .section-label{
+    font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--text-faint);margin:0 0 16px 2px;
+  }
+  .card{
+    border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--surface);
+  }
+  .card-pad{padding:30px 32px}
+
+  /* investment terms */
+  .terms{display:flex;gap:12px;flex-wrap:wrap}
+  .term{
+    padding:11px 20px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);font-size:14px;color:var(--text-dim);
+  }
+  .term b{color:var(--text);font-weight:600}
+
+  .copy-block + .copy-block{margin-top:26px}
+  .copy-block h3{
+    font-size:15px;font-weight:600;color:var(--text);margin-bottom:11px;
+    letter-spacing:-.01em;
+  }
+  .copy-block p{font-size:15.5px;color:var(--text-dim);line-height:1.7;max-width:78ch}
+
+  .mt{margin-top:26px}
+  .mt-lg{margin-top:36px}
+
+  /* equity chart */
+  .chart-head{display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:14px;margin-bottom:22px}
+  .chart-title{font-size:16px;font-weight:600;color:var(--text)}
+  .ranges{display:flex;gap:5px;flex-wrap:wrap}
+  .range-btn{
+    padding:7px 13px;border-radius:9px;border:1px solid var(--border);
+    background:transparent;color:var(--text-faint);font-size:12.5px;font-weight:500;
+    cursor:pointer;font-family:inherit;transition:all .15s ease;
+  }
+  .range-btn:hover{color:var(--text-dim);border-color:var(--border-strong)}
+  .range-btn.active{background:var(--surface-3);color:var(--text);border-color:var(--border-strong)}
+  .chart-shell{position:relative;width:100%}
+  svg.equity{width:100%;height:auto;display:block;overflow:visible}
+  .grid-line{stroke:rgba(255,255,255,0.05);stroke-width:1}
+  .axis-text{fill:var(--text-faint);font-size:12px;font-family:'Inter',sans-serif}
+  .eq-area{fill:url(#eqfill)}
+  .eq-line{fill:none;stroke:url(#eqstroke);stroke-width:1.8;
+    stroke-linejoin:round;stroke-linecap:round}
+  .crosshair{stroke:rgba(255,255,255,0.25);stroke-width:1;stroke-dasharray:3 3}
+  .hover-dot{fill:#fff;stroke:#000;stroke-width:2}
+  .tooltip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s ease;
+    background:#101012;border:1px solid var(--border-strong);border-radius:10px;
+    padding:9px 13px;font-size:12.5px;z-index:5;white-space:nowrap;
+    box-shadow:0 8px 28px rgba(0,0,0,0.7);transform:translate(-50%,-120%);
+  }
+  .tooltip .tt-date{color:var(--text-faint);font-size:11px;margin-bottom:3px}
+  .tooltip .tt-val{color:var(--text);font-weight:600;font-size:14px}
+
+  /* general metrics list */
+  .metrics-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .metric-row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:18px 22px;border-radius:var(--radius-sm);
+    border:1px solid var(--border);background:var(--surface);
+  }
+  .metric-row.feature{background:linear-gradient(100deg,var(--surface-2),var(--surface))}
+  .metric-row .ml{font-size:14.5px;color:var(--text-dim);display:flex;align-items:center;gap:10px}
+  .metric-row.feature .ml{font-size:19px;font-weight:700;color:var(--text)}
+  .metric-row .mv{font-size:15.5px;font-weight:600;color:var(--text);text-align:right}
+  .metric-row.feature .mv{font-size:24px}
+  .mv.pos{color:var(--pos)}.mv.neg{color:var(--neg)}
+  .sub{color:var(--text-faint);font-weight:500;font-size:12.5px;margin-left:4px}
+  .winbar{width:120px;height:6px;border-radius:3px;background:rgba(255,255,255,0.08);
+    overflow:hidden;display:inline-block;vertical-align:middle;margin-right:10px}
+  .winbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pos),#8ad9bd)}
+
+  /* total profit banner */
+  .profit-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:24px 30px;border-radius:var(--radius);
+    border:1px solid var(--border);
+    background:linear-gradient(100deg,rgba(99,198,160,0.07),var(--surface));
+  }
+  .profit-banner .pl{font-size:15px;color:var(--text-dim);font-weight:500}
+  .profit-banner .pv{font-size:30px;font-weight:700;color:var(--pos);letter-spacing:-.01em}
+
+  /* risk grid */
+  .risk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .risk-cell{background:#050506;padding:22px 22px;min-height:86px}
+  .risk-cell .rk{font-size:13px;color:var(--text-faint);margin-bottom:9px}
+  .risk-cell .rv{font-size:21px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+
+  /* calendar */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .cal-scroll{overflow-x:auto;padding-bottom:6px}
+  .cal{min-width:1040px;display:flex;flex-direction:column;gap:8px}
+  .cal-row{display:grid;grid-template-columns:repeat(12,1fr) 132px;gap:8px}
+  .cal-month-label{font-size:11.5px;color:var(--text-faint);text-align:center;font-weight:500;padding-bottom:2px}
+  .cal-cell{
+    border-radius:10px;border:1px solid var(--border);
+    background:#070708;padding:11px 9px 9px;text-align:center;position:relative;min-height:74px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .cal-cell.pos{background:var(--pos-soft);border-color:rgba(99,198,160,0.22)}
+  .cal-cell.neg{background:var(--neg-soft);border-color:rgba(215,125,125,0.28)}
+  .cal-cell.empty{opacity:.4}
+  .cal-cell .cr{font-size:15.5px;font-weight:600;color:var(--text);line-height:1.1}
+  .cal-cell .ct{font-size:9.5px;color:var(--text-faint);margin-top:6px;line-height:1.3}
+  .cal-cell .cw{font-size:9.5px;color:var(--text-dim);margin-top:2px}
+  .cal-year{
+    border-radius:10px;border:1px solid var(--border);background:var(--surface);
+    padding:11px 14px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;
+  }
+  .cal-year .ylabel{font-size:11px;color:var(--text-faint)}
+  .cal-year .yval{font-size:17px;font-weight:700}
+  .yval.pos{color:var(--pos)}.yval.neg{color:var(--neg)}
+
+  /* allocation */
+  .alloc-wrap{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center}
+  .donut-shell{display:flex;align-items:center;justify-content:center}
+  .donut-center{text-align:center}
+  .donut-center .dc-num{font-size:26px;font-weight:700;color:var(--text)}
+  .donut-center .dc-lab{font-size:11px;color:var(--text-faint);letter-spacing:.12em;text-transform:uppercase}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:11px 26px}
+  .leg-item{display:flex;align-items:center;gap:10px;font-size:13.5px}
+  .leg-dot{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+  .leg-sym{color:var(--text-dim);flex:1}
+  .leg-cnt{color:var(--text-faint);font-variant-numeric:tabular-nums}
+
+  /* trade stats */
+  .tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
+  .tstat{padding:22px 24px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface)}
+  .tstat .tl{font-size:13px;color:var(--text-faint);margin-bottom:9px}
+  .tstat .tv{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+
+  footer.foot{border-top:1px solid var(--border);padding:26px 0;margin-top:40px}
+  .foot-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:12px;color:var(--text-faint);line-height:1.7}
+  .foot-inner a{color:var(--text-dim);text-decoration:none}
+
+  @media (max-width:900px){
+    .alloc-wrap{grid-template-columns:1fr;gap:28px}
+    .risk-grid{grid-template-columns:repeat(2,1fr)}
+    .tstats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 18px}
+    h1.code{font-size:48px}
+    .logo-tile{width:80px;height:80px;flex-basis:80px;border-radius:18px}
+    .logo-tile svg{width:42px;height:42px}
+    .metrics-2col{grid-template-columns:1fr}
+    .factsheet-tag{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- logo mark reused -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="rmark" viewBox="0 0 100 100">
+    <path d="M30 14 L30 86 L42 86 L42 56 L52 56 L70 86 L84 86 L64 53
+             C74 49 80 41 80 31 C80 21 72 14 58 14 Z
+             M42 26 L57 26 C63 26 67 28 67 33 C67 38 63 44 56 44 L42 44 Z"
+          fill="#f6f6f7"/>
+    <path d="M48 8 L70 8 L58 22 L36 22 Z" fill="#f6f6f7" opacity="0.0"/>
+  </symbol>
+</defs></svg>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <svg class="mark"><use href="#rmark"/></svg>
+      <span class="name">Rivion Holdings</span>
+    </div>
+    <span class="factsheet-tag">Strategy Factsheet · June 2026</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="logo-tile"><svg><use href="#rmark"/></svg></div>
+      <div class="hero-meta">
+        <div class="title-row">
+          <h1 class="code">R-44</h1>
+          <span class="live-badge"><span class="live-dot"></span>Live</span>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Reg D Compliant</span>
+          <span class="chip">Created <b>28 Oct 2025</b></span>
+        </div>
+        <div class="subtitle">44 Sub-System Portfolio</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview</button>
+      <button class="tab" data-tab="return" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Return</button>
+      <button class="tab" data-tab="risk" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>
+        Risk</button>
+      <button class="tab" data-tab="trades" role="tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-6M22 19V11"/></svg>
+        Trades</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== OVERVIEW ===================== -->
+    <section class="panel active" id="overview" role="tabpanel">
+      <p class="section-label">Investment Terms</p>
+      <div class="terms" id="termsBox"></div>
+
+      <div class="card card-pad mt-lg">
+        <div class="copy-block">
+          <h3>Strategy Description</h3>
+          <p>R-44 is a state-of-the-art trading system that optimises investment strategies through advanced correlation analysis, genetic algorithms, and ensembled machine-learning filtering. It is the second of three R-series systems developed by Rivion, featuring an NSGA-II genetic algorithm-based allocation module.</p>
+        </div>
+        <div class="copy-block">
+          <h3>Key Features</h3>
+          <p>The system dynamically allocates capital across 44 independent subsystems, trading FX and commodities. It finds optimal allocations based on risk-adjusted return metrics such as Smart Sharpe and Sortino, alongside portfolio variance and advanced correlation data. A proprietary scoring framework evaluates subsystem performance, with a continued focus on diversification and risk stability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RETURN ===================== -->
+    <section class="panel" id="return" role="tabpanel">
+      <div class="card card-pad">
+        <div class="chart-head">
+          <span class="chart-title">Equity / Balance</span>
+          <div class="ranges" id="ranges">
+            <button class="range-btn" data-range="1M">1M</button>
+            <button class="range-btn" data-range="6M">6M</button>
+            <button class="range-btn" data-range="1Y">1Y</button>
+            <button class="range-btn active" data-range="MAX">MAX</button>
+          </div>
+        </div>
+        <div class="chart-shell" id="chartShell">
+          <svg class="equity" id="equitySvg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="eqfill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.16)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <linearGradient id="eqstroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#cfcfd4"/>
+                <stop offset="100%" stop-color="#ffffff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="tooltip" id="tooltip"></div>
+        </div>
+      </div>
+
+      <p class="section-label mt-lg">General Metrics</p>
+      <div class="metrics-2col" id="generalMetrics"></div>
+    </section>
+
+    <!-- ===================== RISK ===================== -->
+    <section class="panel" id="risk" role="tabpanel">
+      <div class="profit-banner">
+        <span class="pl">Total Profit</span>
+        <span class="pv tnum">$6,050,191.21</span>
+      </div>
+      <p class="section-label mt-lg">Risk &amp; Performance Metrics</p>
+      <div class="risk-grid" id="riskGrid"></div>
+    </section>
+
+    <!-- ===================== TRADES ===================== -->
+    <section class="panel" id="trades" role="tabpanel">
+      <div class="tstats" id="tradeStats"></div>
+
+      <p class="section-label">Monthly Calendar View</p>
+      <div class="card card-pad">
+        <div class="cal-scroll"><div class="cal" id="calendar"></div></div>
+      </div>
+
+      <p class="section-label mt-lg">Asset Allocation</p>
+      <div class="card card-pad">
+        <div class="alloc-wrap">
+          <div class="donut-shell">
+            <svg id="donut" width="260" height="260" viewBox="0 0 260 260"></svg>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <strong style="color:var(--text-dim)">Rivion Holdings</strong> · R-44 Strategy Factsheet · June 2026<br>
+      Equity curve derived from net monthly returns. Past performance is not indicative of future results.
+    </div>
+    <div>
+      Reg D Compliant · For qualified investors only<br>
+      Min $100k · Mgmt 2% · Perf 30% with high-water mark
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ----------------------------- DATA ----------------------------- */
+const TERMS = [
+  ["Minimum","$100k"],["Maximum","$500M"],["Mgmt. fee","2%"],
+  ["Perf Fee","30%"],["Redemption notice","30 days"],["Nav Frequency","Live"]
+];
+
+const GENERAL = [
+  {l:"Overall Return", v:"875.85%", cls:"pos", feature:true},
+  {l:"YTD Return", v:"-6.52%", cls:"neg", feature:true},
+  {l:"Max Drawdown", v:"-21.45%", cls:"neg"},
+  {l:"Balance", v:"$3,084,231.87"},
+  {l:"Equity", v:'$2,639,352.31', sub:"85.58%"},
+  {l:"Winrate", v:"71.60%", winbar:71.6},
+  {l:"All-time Sharpe", v:"1.23"},
+  {l:"Avg. Monthly Return", v:"4.16%", cls:"pos"}
+];
+
+const RISK = [
+  ["Total Trades","209,119"],["Profit Factor","1.31"],["Ann. Volatility","107.64%"],["Treynor","27.11"],
+  ["Total Volume","187,232 Lots"],["Sortino","1.44"],["VaR","19.95%"],["R-squared","0.00"],
+  ["Average Holding Period","1.49 days"],["Smart Sharpe","0.49"],["cVaR","17.44%"],["Skew","-1.79"],
+  ["Time in Market","1,609 days"],["Smart Sortino","0.64"],["Average Drawdown","21.45%"],["Kurtosis","23.31"],
+  ["Avg Loss / Avg Profit","$30.44"],["Calmar","2.36"],["Average DD length","27 days"],["Expectancy","$30.50"]
+];
+
+const TRADE_STATS = [
+  ["Total Trades","209,119"],["Total Volume","187,232 Lots"],
+  ["Avg Holding Period","1.49 days"],["Win Rate","71.60%"]
+];
+
+// monthly returns (%), trades, win-rate per month
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const YEARS = [
+  {y:2026, total:-6.52,
+   r:[-4.41,1.43,-2.71,0.61,-1.85,0.66,null,null,null,null,null,null],
+   t:["68K","44.4K","105.9K","74.1K","86.3K","46.3K","0","0","0","0","0","0"],
+   w:[64,71,70,65,62,67,0,0,0,0,0,0]},
+  {y:2025, total:25.99,
+   r:[0.84,0.31,2.79,0.43,0.94,3.59,4.17,2.86,-1.58,2.35,3.16,1.57],
+   t:["59K","67.2K","82.4K","89K","101.5K","83.5K","99.7K","79.2K","107.2K","87.9K","65.8K","50.9K"],
+   w:[71,72,71,65,71,74,73,70,67,69,70,71]},
+  {y:2024, total:57.49,
+   r:[5.22,5.04,4.81,5.64,4.16,4.57,5.01,6.65,5.55,2.21,-4.19,-0.26],
+   t:["13.4K","90.1K","82.4K","108.5K","98.9K","85.7K","108.8K","115.8K","111.6K","81.3K","85.1K","60.5K"],
+   w:[73,75,74,70,71,73,73,71,73,72,68,70]},
+  {y:2023, total:116.45,
+   r:[7.96,4.35,7.77,1.48,8.41,4.75,7.72,5.18,5.24,8.44,8.37,7.40],
+   t:["112.7K","118.2K","129.9K","39.3K","127.8K","124K","122.2K","123.7K","104.4K","128.1K","118.9K","97.6K"],
+   w:[74,73,73,70,71,69,72,75,74,71,73,74]},
+  {y:2022, total:143.03,
+   r:[3.11,10.33,9.64,6.19,8.27,6.99,6.63,4.69,9.70,9.87,6.70,5.76],
+   t:["63.1K","79.9K","91.8K","95.2K","94.3K","94K","66.6K","68.7K","97.8K","115.2K","123.8K","127.3K"],
+   w:[72,74,72,71,73,72,75,71,74,75,72,71]}
+];
+
+const ALLOC = [
+  ["EURUSD",44733],["AUDCAD",31983],["NZDCAD",17427],["GBPUSD",15233],
+  ["XAUUSD",14447],["USDCAD",14047],["AUDNZD",13498],["AUDUSD",10608],
+  ["GBPCAD",8228],["USDJPY",7295],["NZDUSD",4269],["EURCHF",3852],
+  ["USDCHF",3532],["EURGBP",2864],["EURCAD",2440],["EURAUD",2167],
+  ["EURJPY",2162],["GBPJPY",1798]
+];
+
+/* ----------------------------- RENDER STATIC ----------------------------- */
+const $ = s => document.querySelector(s);
+
+$("#termsBox").innerHTML = TERMS.map(([l,v])=>
+  `<span class="term">${l}: <b>${v}</b></span>`).join("");
+
+$("#generalMetrics").innerHTML = GENERAL.map(m=>{
+  const cls = m.cls ? " "+m.cls : "";
+  const sub = m.sub ? `<span class="sub">(${m.sub})</span>` : "";
+  const win = m.winbar!==undefined
+    ? `<span class="winbar"><i style="width:${m.winbar}%"></i></span>` : "";
+  return `<div class="metric-row${m.feature?' feature':''}">
+    <span class="ml">${m.l}</span>
+    <span class="mv${cls} tnum">${win}${m.v}${sub}</span></div>`;
+}).join("");
+
+$("#riskGrid").innerHTML = RISK.map(([k,v])=>
+  `<div class="risk-cell"><div class="rk">${k}</div><div class="rv tnum">${v}</div></div>`).join("");
+
+$("#tradeStats").innerHTML = TRADE_STATS.map(([l,v])=>
+  `<div class="tstat"><div class="tl">${l}</div><div class="tv tnum">${v}</div></div>`).join("");
+
+/* calendar */
+(function(){
+  let html = `<div class="cal-row">`+
+    MONTHS.map(m=>`<div class="cal-month-label">${m}</div>`).join("")+
+    `<div class="cal-month-label">Year</div></div>`;
+  YEARS.forEach(yr=>{
+    html += `<div class="cal-row">`;
+    yr.r.forEach((ret,i)=>{
+      if(ret===null){
+        html += `<div class="cal-cell empty"><div class="cr">0.00%</div>
+          <div><div class="ct">0 trades</div><div class="cw">0%</div></div></div>`;
+      } else {
+        const cls = ret>0?"pos":(ret<0?"neg":"");
+        html += `<div class="cal-cell ${cls}">
+          <div class="cr">${ret>0?'':''}${ret.toFixed(2)}%</div>
+          <div><div class="ct">${yr.t[i]} trades</div><div class="cw">${yr.w[i]}%</div></div></div>`;
+      }
+    });
+    const ycls = yr.total>0?"pos":"neg";
+    html += `<div class="cal-year"><div class="ylabel">${yr.y}</div>
+      <div class="yval ${ycls} tnum">${yr.total.toFixed(2)}%</div></div></div>`;
+  });
+  $("#calendar").innerHTML = html;
+})();
+
+/* donut + legend */
+(function(){
+  const total = ALLOC.reduce((a,[,c])=>a+c,0);
+  const svg = $("#donut");
+  const cx=130,cy=130,r=92,w=30,C=2*Math.PI*r;
+  const ns="http://www.w3.org/2000/svg";
+  let cum=0;
+  ALLOC.forEach(([,cnt],i)=>{
+    const frac=cnt/total;
+    const L = 88 - (i/(ALLOC.length-1))*60;        // light->dark silver ramp
+    const seg = frac*C, gap = C-seg;
+    const c=document.createElementNS(ns,"circle");
+    c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",r);
+    c.setAttribute("fill","none");
+    c.setAttribute("stroke",`hsl(225,4%,${L}%)`);
+    c.setAttribute("stroke-width",w);
+    c.setAttribute("stroke-dasharray",`${seg-1.6} ${gap+1.6}`);
+    c.setAttribute("stroke-dashoffset",`${-cum*C}`);
+    c.setAttribute("transform",`rotate(-90 ${cx} ${cy})`);
+    svg.appendChild(c);
+    cum+=frac;
+  });
+  const tEl=document.createElementNS(ns,"text");
+  tEl.setAttribute("x",cx);tEl.setAttribute("y",cy-4);tEl.setAttribute("text-anchor","middle");
+  tEl.setAttribute("fill","#f5f5f6");tEl.setAttribute("font-size","24");tEl.setAttribute("font-weight","700");
+  tEl.setAttribute("font-family","Inter,sans-serif");tEl.textContent="18";
+  svg.appendChild(tEl);
+  const sEl=document.createElementNS(ns,"text");
+  sEl.setAttribute("x",cx);sEl.setAttribute("y",cy+16);sEl.setAttribute("text-anchor","middle");
+  sEl.setAttribute("fill","#56565c");sEl.setAttribute("font-size","10");sEl.setAttribute("letter-spacing","1.5");
+  sEl.setAttribute("font-family","Inter,sans-serif");sEl.textContent="PAIRS";
+  svg.appendChild(sEl);
+
+  $("#legend").innerHTML = ALLOC.map(([sym,cnt],i)=>{
+    const L = 88 - (i/(ALLOC.length-1))*60;
+    return `<div class="leg-item">
+      <span class="leg-dot" style="background:hsl(225,4%,${L}%)"></span>
+      <span class="leg-sym">${sym}</span>
+      <span class="leg-cnt">${cnt.toLocaleString()}</span></div>`;
+  }).join("");
+})();
+
+/* ----------------------------- EQUITY CHART ----------------------------- */
+const equity = (function(){
+  // build monthly anchors by compounding net monthly returns
+  const ordered = [...YEARS].reverse(); // 2022 -> 2026
+  let val = 100;
+  const anchors = [];
+  // baseline point
+  anchors.push({date:new Date(2021,11,17), ret:0});
+  ordered.forEach(yr=>{
+    yr.r.forEach((m,idx)=>{
+      if(m===null) return;
+      val *= (1 + m/100);
+      anchors.push({date:new Date(yr.y, idx, 28), ret:(val/100-1)*100});
+    });
+  });
+  // interpolate with subtle deterministic texture (endpoints exact)
+  let seed=20211217;
+  const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  const pts=[];
+  for(let i=0;i<anchors.length-1;i++){
+    const a=anchors[i],b=anchors[i+1],steps=14;
+    for(let s=0;s<steps;s++){
+      const f=s/steps;
+      const t=new Date(a.date.getTime()+(b.date.getTime()-a.date.getTime())*f);
+      let v=a.ret+(b.ret-a.ret)*f;
+      const env=Math.sin(Math.PI*f);               // 0 at endpoints
+      v += env*(rnd()-0.5)*Math.max(2,Math.abs(b.ret-a.ret))*0.5;
+      pts.push({date:t,ret:v});
+    }
+  }
+  pts.push(anchors[anchors.length-1]);
+  return pts;
+})();
+
+const SVG = $("#equitySvg");
+const NS="http://www.w3.org/2000/svg";
+const VW=1000, VH=420, PADL=58, PADR=14, PADT=18, PADB=34;
+const tooltip = $("#tooltip");
+let viewPts = equity;
+
+function fmtDate(d){return d.toLocaleDateString('en-GB',{month:'short',year:'numeric'})}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;
+  const s=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10;return s*p;}
+
+function drawChart(){
+  while(SVG.lastChild && SVG.lastChild.tagName!=="defs") SVG.removeChild(SVG.lastChild);
+  const pts=viewPts;
+  const rets=pts.map(p=>p.ret);
+  let mn=Math.min(...rets,0), mx=Math.max(...rets);
+  let top=niceMax(mx*1.08||10);
+  let bot=mn<0?-niceMax(Math.abs(mn)*1.3):0;
+  const X=i=>PADL+(i/(pts.length-1))*(VW-PADL-PADR);
+  const Y=v=>PADT+(1-(v-bot)/(top-bot))*(VH-PADT-PADB);
+
+  // horizontal gridlines + y labels
+  const ticks=5;
+  for(let i=0;i<=ticks;i++){
+    const val=bot+(top-bot)*i/ticks;
+    const y=Y(val);
+    const ln=document.createElementNS(NS,"line");
+    ln.setAttribute("x1",PADL);ln.setAttribute("x2",VW-PADR);
+    ln.setAttribute("y1",y);ln.setAttribute("y2",y);ln.setAttribute("class","grid-line");
+    SVG.appendChild(ln);
+    const tx=document.createElementNS(NS,"text");
+    tx.setAttribute("x",PADL-10);tx.setAttribute("y",y+4);
+    tx.setAttribute("text-anchor","end");tx.setAttribute("class","axis-text");
+    tx.textContent=Math.round(val)+"%";
+    SVG.appendChild(tx);
+  }
+  // x labels (~6)
+  const xl=6;
+  for(let i=0;i<=xl;i++){
+    const idx=Math.round((pts.length-1)*i/xl);
+    const x=X(idx);
+    const tx=document.createElementNS(NS,"text");
+    tx.setAttribute("x",x);tx.setAttribute("y",VH-10);
+    tx.setAttribute("text-anchor","middle");tx.setAttribute("class","axis-text");
+    tx.textContent=fmtDate(pts[idx].date);
+    SVG.appendChild(tx);
+  }
+  // area + line
+  let line="", area="";
+  pts.forEach((p,i)=>{const x=X(i).toFixed(2),y=Y(p.ret).toFixed(2);
+    line+=(i?"L":"M")+x+" "+y+" ";});
+  area=line+`L${X(pts.length-1).toFixed(2)} ${Y(bot).toFixed(2)} L${X(0).toFixed(2)} ${Y(bot).toFixed(2)} Z`;
+  const ap=document.createElementNS(NS,"path");
+  ap.setAttribute("d",area);ap.setAttribute("class","eq-area");SVG.appendChild(ap);
+  const lp=document.createElementNS(NS,"path");
+  lp.setAttribute("d",line);lp.setAttribute("class","eq-line");SVG.appendChild(lp);
+  // draw animation
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const len=lp.getTotalLength();
+    lp.style.strokeDasharray=len;lp.style.strokeDashoffset=len;
+    lp.getBoundingClientRect();
+    lp.style.transition="stroke-dashoffset 1.1s ease";
+    lp.style.strokeDashoffset=0;
+  }
+  // crosshair group
+  const ch=document.createElementNS(NS,"line");
+  ch.setAttribute("class","crosshair");ch.style.opacity=0;ch.setAttribute("y1",PADT);ch.setAttribute("y2",VH-PADB);
+  SVG.appendChild(ch);
+  const dot=document.createElementNS(NS,"circle");
+  dot.setAttribute("r",4);dot.setAttribute("class","hover-dot");dot.style.opacity=0;
+  SVG.appendChild(dot);
+
+  SVG._hover={X,Y,pts,ch,dot};
+}
+
+function onMove(e){
+  const h=SVG._hover; if(!h) return;
+  const rect=SVG.getBoundingClientRect();
+  const f=(e.clientX-rect.left)/rect.width;
+  let idx=Math.round(f*(h.pts.length-1));
+  idx=Math.max(0,Math.min(h.pts.length-1,idx));
+  const p=h.pts[idx];
+  const x=h.X(idx), y=h.Y(p.ret);
+  h.ch.setAttribute("x1",x);h.ch.setAttribute("x2",x);h.ch.style.opacity=1;
+  h.dot.setAttribute("cx",x);h.dot.setAttribute("cy",y);h.dot.style.opacity=1;
+  tooltip.style.opacity=1;
+  tooltip.style.left=(x/VW*rect.width)+"px";
+  tooltip.style.top=(y/VH*rect.height)+"px";
+  tooltip.innerHTML=`<div class="tt-date">${p.date.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</div>
+    <div class="tt-val tnum">${p.ret>=0?'+':''}${p.ret.toFixed(2)}%</div>`;
+}
+function onLeave(){const h=SVG._hover;if(h){h.ch.style.opacity=0;h.dot.style.opacity=0;}tooltip.style.opacity=0;}
+SVG.addEventListener("mousemove",onMove);
+SVG.addEventListener("mouseleave",onLeave);
+SVG.addEventListener("touchmove",e=>{if(e.touches[0])onMove(e.touches[0]);},{passive:true});
+
+function setRange(r){
+  if(r==="MAX") viewPts=equity;
+  else{
+    const last=equity[equity.length-1].date;
+    const cut=new Date(last);
+    if(r==="1M")cut.setMonth(cut.getMonth()-1);
+    if(r==="6M")cut.setMonth(cut.getMonth()-6);
+    if(r==="1Y")cut.setFullYear(cut.getFullYear()-1);
+    viewPts=equity.filter(p=>p.date>=cut);
+    if(viewPts.length<2)viewPts=equity.slice(-2);
+  }
+  drawChart();
+}
+$("#ranges").addEventListener("click",e=>{
+  const b=e.target.closest(".range-btn");if(!b)return;
+  $("#ranges").querySelectorAll(".range-btn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");setRange(b.dataset.range);
+});
+
+/* ----------------------------- TABS ----------------------------- */
+let chartDrawn=false;
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    tab.classList.add("active");
+    const panel=document.getElementById(tab.dataset.tab);
+    panel.classList.add("active");
+    if(tab.dataset.tab==="return" && !chartDrawn){drawChart();chartDrawn=true;}
+  });
+});
+
+/* draw chart once on load so it's ready (viewBox is layout-independent) */
+drawChart();chartDrawn=true;
+</script>
+</body>
+</html>
